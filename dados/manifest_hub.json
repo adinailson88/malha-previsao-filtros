@@ -1,6 +1,6 @@
 {
   "fonte": "https://raw.githubusercontent.com/adinailson88/malha-ia/main/dados",
-  "atualizado_em_utc": "2026-12-18T07:32:40.399343+00:00",
+  "atualizado_em_utc": "2026-12-18T11:57:02.553614+00:00",
   "arquivos": [
     {
       "arquivo": "filtros_disponiveis.json",
@@ -10,9 +10,9 @@
     },
     {
       "arquivo": "contexto_sazonal.json",
-      "linhas_incluindo_cabecalho": 138,
-      "linhas_dados": 137,
-      "bytes_origem": 11524
+      "linhas_incluindo_cabecalho": 153,
+      "linhas_dados": 152,
+      "bytes_origem": 12785
     },
     {
       "arquivo": "area_manutencao.json",
