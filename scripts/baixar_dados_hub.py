@@ -1,8 +1,9 @@
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 
 BASE_URL = "https://raw.githubusercontent.com/adinailson88/malha-ia/main/dados"
@@ -13,9 +14,18 @@ ARQUIVOS = [
 ]
 
 
+def cabecalhos_hub(user_agent: str) -> dict:
+    """Cabecalhos de leitura do hub privado malha-ia (token opcional via HUB_MALHA_IA_TOKEN)."""
+    cab = {"User-Agent": user_agent}
+    token = os.environ.get("HUB_MALHA_IA_TOKEN", "").strip()
+    if token:
+        cab["Authorization"] = f"token {token}"
+    return cab
+
+
 def baixar_json(nome: str):
     url = f"{BASE_URL}/{nome}"
-    with urlopen(url, timeout=45) as resposta:
+    with urlopen(Request(url, headers=cabecalhos_hub("malha-previsao-filtros/1.0")), timeout=45) as resposta:
         payload = resposta.read().decode("utf-8")
     dados = json.loads(payload)
     if not isinstance(dados, list) or not dados:
